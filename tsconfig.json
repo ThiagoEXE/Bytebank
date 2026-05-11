@@ -1,0 +1,11 @@
+{
+    "compilerOptions": {
+        "target": "ES2022", //Versão do JS
+        "rootDir": "./src", //Diretório raiz dos arquivos TypeScript
+        "outDir": "./dist/js", //Diretório de saída dos arquivos compilados
+        "noEmitOnError": true // Só gera os arquivos se não houver erros de compilação
+    },
+    "include": [
+        "./src/**/*" 
+    ]
+}
