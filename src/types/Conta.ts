@@ -1,10 +1,12 @@
+import { GrupoTransacao } from "./GrupoTransacao.js";
 import { TipoTransacao } from "./TipoTransacao.js";
 import { Transacao } from "./Transacao.js";
 
-let saldo: number = 3000;
+
+let saldoSalvo = localStorage.getItem("saldo");
+let saldo: number = saldoSalvo ? JSON.parse(saldoSalvo) : 0;
 
 const transacoesJson = localStorage.getItem("transacoes");
-
 const transacoes: Transacao[] = transacoesJson 
     ? JSON.parse(transacoesJson, (key, value) => key === "data" ? new Date(value) : value)
     : [];
@@ -20,12 +22,14 @@ function debitar(valor: number): void {
     }
     
     saldo -= valor;
+    localStorage.setItem("saldo", saldo.toString());
 }
 function depositar(valor: number): void {
     if (valor <= 0) {
         throw new Error("O valor a ser depositado deve ser maior que zero.");
     }
     saldo += valor;
+    localStorage.setItem("saldo", saldo.toString());
 }
 const Conta = {
     getSaldo() {
@@ -34,6 +38,27 @@ const Conta = {
 
     getDataAcesso() {
         return new Date();
+    },
+
+    getGruposTransacoes(): GrupoTransacao[] {
+        const gruposTransacoes: GrupoTransacao[] = [];
+        const listaTransacoes: Transacao[] = structuredClone(transacoes);//copia a lista de transações sem afetar a lista de transações original pór questões de segurança
+        const transacoesOrdenadas: Transacao[] = listaTransacoes.sort((t1, t2) => t2.data.getTime() - t1.data.getTime());//ordenação decreacentepor data
+        let labelAtualGrupoTransacao: string = "";
+
+        for (let transacao of transacoesOrdenadas) {
+            let labelGrupoTransacao: string = transacao.data.toLocaleDateString("pt-br", { month: "long", year: "numeric"})
+            if (labelAtualGrupoTransacao !== labelGrupoTransacao) {
+                labelAtualGrupoTransacao = labelGrupoTransacao;
+                gruposTransacoes.push({
+                    label: labelGrupoTransacao,
+                    transacoes: []
+                });
+            }
+            gruposTransacoes.at(-1)?.transacoes.push(transacao);//adicionado o grupo no final da lista de transações
+        }
+
+        return gruposTransacoes;
     },
 
     registrarTransacao(novaTransacao: Transacao) {
@@ -47,7 +72,7 @@ const Conta = {
             throw new Error("Tipo de Transação é inválido.");
         }
         transacoes.push(novaTransacao);
-        console.log("Transação registrada:", novaTransacao);
+        console.log(this.getGruposTransacoes());
         localStorage.setItem("transacoes", JSON.stringify(transacoes));
     }
 }
