@@ -18,3 +18,7 @@ npx tsc -w
 - Curso: TypeScript na prática - implemente um projeto completo com TypeScript e módulos
 - Intrutor: Jhonatan Jacinto
 - Instituição: Alura
+
+<p align="center">
+  <img width="600" alt="Print do projeto" src="https://github.com/user-attachments/assets/0fc325e5-2f14-4745-a53d-d7fe2ccd0a21" />
+</p>
