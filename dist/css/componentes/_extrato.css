@@ -11,7 +11,7 @@
         margin-block: 0 32px;
     }
 
-    & .transacoes-group {
+    & .transacoes-group, .resumo-transacoes {
         margin-bottom: 16px;
         
         .mes-group {
@@ -20,12 +20,12 @@
             font-size: var(--fonte-t3);
         }
 
-        .transacao-item {
+        .transacao-item, .resumo-pagamentos, .resumo-depositos, .resumo-transferencias {
             display: flex;
             justify-content: flex-start;
             align-items: flex-start;
 
-            .transacao-info {
+            .transacao-info, .resumo-info {
                 width: 180px;
                 border-bottom: 1px solid var(--cor-secundaria);
                 padding-bottom: 16px;
